@@ -4,11 +4,13 @@
  * (no discord.js dependency needed for this one-off admin task).
  *
  * One-time setup — add to .env.local:
- *   DISCORD_BOT_TOKEN=<either bot's token, from the Discord Developer Portal
- *                       -> Applications -> vesper_null or amber_drift ->
+ *   VESPER_NULL_DISCORD_TOKEN=<vesper_null's bot token, from the Discord
+ *                       Developer Portal -> Applications -> vesper_null ->
  *                       Bot tab -> Reset Token / Copy>
+ *     (DISCORD_BOT_TOKEN also works if you'd rather use a generic name)
  *   EIGENTHROPE_STORY_CHANNEL_ID=<#current-story channel ID>
  *   EIGENTHROPE_THEORIES_CHANNEL_ID=<#theories channel ID>
+ *   EIGENTHROPE_ANNOUNCEMENT_CHANNEL_ID=<#announcements channel ID — optional>
  *     (right-click the channel in Discord -> Copy Channel ID — requires
  *      User Settings -> Advanced -> Developer Mode ON)
  *
@@ -21,16 +23,17 @@ import { config } from 'dotenv'
 config({ path: '.env.local' })
 
 const API = 'https://discord.com/api/v10'
-const TOKEN = process.env.DISCORD_BOT_TOKEN
+const TOKEN = process.env.VESPER_NULL_DISCORD_TOKEN || process.env.DISCORD_BOT_TOKEN
 const STORY_CHANNEL_ID = process.env.EIGENTHROPE_STORY_CHANNEL_ID?.trim() || process.env.EIGENTHROPE_CHANNEL_ID?.trim()
 const THEORIES_CHANNEL_ID = process.env.EIGENTHROPE_THEORIES_CHANNEL_ID?.trim()
+const ANNOUNCEMENT_CHANNEL_ID = process.env.EIGENTHROPE_ANNOUNCEMENT_CHANNEL_ID?.trim()
 
 if (!process.argv.includes('--yes')) {
-  console.error('This deletes ALL messages in the story and theories channels. Re-run with --yes to proceed.')
+  console.error('This deletes ALL messages in the story, theories, and announcement channels. Re-run with --yes to proceed.')
   process.exit(1)
 }
 if (!TOKEN) {
-  console.error('Missing DISCORD_BOT_TOKEN in .env.local — see the comment at the top of this script.')
+  console.error('Missing VESPER_NULL_DISCORD_TOKEN (or DISCORD_BOT_TOKEN) in .env.local — see the comment at the top of this script.')
   process.exit(1)
 }
 if (!STORY_CHANNEL_ID) {
@@ -104,9 +107,15 @@ async function clearChannel(channelId, label) {
   console.log(`  done — ${totalDeleted} message(s) removed from #${label}`)
 }
 
-await clearChannel(STORY_CHANNEL_ID, 'current-story')
-if (THEORIES_CHANNEL_ID && THEORIES_CHANNEL_ID !== STORY_CHANNEL_ID) {
-  await clearChannel(THEORIES_CHANNEL_ID, 'theories')
+const seen = new Set()
+for (const [id, label] of [
+  [STORY_CHANNEL_ID, 'current-story'],
+  [THEORIES_CHANNEL_ID, 'theories'],
+  [ANNOUNCEMENT_CHANNEL_ID, 'announcements'],
+]) {
+  if (!id || seen.has(id)) continue
+  seen.add(id)
+  await clearChannel(id, label)
 }
 
 console.log('\nAll channels cleared.')
