@@ -42,7 +42,7 @@ export async function POST() {
   }[]
   const allUniverses = (universes.Items ?? []) as { universe_id: string }[]
 
-  const DEFAULT_VOTING_HOURS = 24
+  const DEFAULT_VOTING_HOURS = 72
   const now = Date.now()
 
   // First chapter alphabetically becomes the new active choice point

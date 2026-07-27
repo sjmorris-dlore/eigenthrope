@@ -185,7 +185,7 @@ function buildServer() {
             .describe(`Trait weights for this choice, -5 to +5. Traits: ${BEHAVIORAL_TRAITS.join(', ')}`),
         })
       ).describe('At least 2 choices keyed by ID (A, B, C, D)'),
-      voting_hours: z.number().default(24).describe('How long voting stays open in hours'),
+      voting_hours: z.number().default(72).describe('How long voting stays open in hours'),
       author_link_url: z.string().optional().describe('URL to the author\'s website, shown in the nav bar'),
       author_link_label: z.string().optional().describe('Display label for the author link; defaults to the hostname'),
     },

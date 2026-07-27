@@ -5,7 +5,7 @@ import { postDiscord, gameResetEmbed } from '@/lib/discord'
 import { scheduleBotReaction } from '@/lib/botTriggers'
 
 export async function POST(request: Request) {
-  const { voting_hours = 24 } = await request.json().catch(() => ({})) as { voting_hours?: number }
+  const { voting_hours = 72 } = await request.json().catch(() => ({})) as { voting_hours?: number }
 
   const configItem = await dynamo.send(new GetCommand({
     TableName: 'eigenthrope_config',

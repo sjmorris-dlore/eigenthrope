@@ -124,7 +124,7 @@ function NewEpisodeForm({
 }) {
   const [label, setLabel] = useState('')
   const [prompt, setPrompt] = useState('')
-  const [hours, setHours] = useState(24)
+  const [hours, setHours] = useState(72)
   const [choices, setChoices] = useState([
     { id: 'A', label: '', description: '', name: '' },
     { id: 'B', label: '', description: '', name: '' },
@@ -736,7 +736,7 @@ export default function AdminPage() {
   const [epilogueStatus, setEpilogueStatus] = useState('')
 
   const [announceStatus, setAnnounceStatus] = useState('')
-  const [resetHours, setResetHours] = useState(24)
+  const [resetHours, setResetHours] = useState(72)
   const [resetStatus, setResetStatus] = useState('')
 
   const [editingEpisodeLabel, setEditingChapterLabel] = useState('')
@@ -1185,7 +1185,7 @@ export default function AdminPage() {
   }
 
   async function advanceEpisode() {
-    if (!confirm('Advance to the next episode? This activates it, sets a fresh 24h voting deadline, announces on Discord, and schedules the observer bots. Do this after NFTs are distributed.')) return
+    if (!confirm('Advance to the next episode? This activates it, sets a fresh 72h voting deadline, announces on Discord, and schedules the observer bots. Do this after NFTs are distributed.')) return
     setAdvancing(true)
     setAdvanceStatus('')
     try {
@@ -1662,7 +1662,7 @@ export default function AdminPage() {
                 <div className="border-t border-zinc-200 pt-6 dark:border-zinc-800">
                   <p className="mb-2 text-xs font-medium text-zinc-700 dark:text-zinc-300">Advance to Next Episode</p>
                   <p className="mb-3 text-xs text-zinc-500">
-                    Makes the next chapter in sequence live: activates it, sets a fresh 24h voting
+                    Makes the next chapter in sequence live: activates it, sets a fresh 72h voting
                     deadline, announces on Discord, and schedules the observer bots. The game stays
                     on the closed episode until you do this — distribute NFTs first so weights are
                     settled. (The separate Announce button is only for first episodes, post-reset

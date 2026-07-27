@@ -4,7 +4,7 @@ import { dynamo } from '@/lib/dynamo'
 const CHOICE_NAME_RE = /^[A-Za-z][A-Za-z0-9_]*$/
 
 export async function POST(request: Request) {
-  const { universe_id, chapter_label, prompt, choices, voting_hours = 24 } =
+  const { universe_id, chapter_label, prompt, choices, voting_hours = 72 } =
     await request.json() as {
       universe_id: string
       chapter_label: string

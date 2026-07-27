@@ -13,7 +13,7 @@ import { announceChapter } from '@/lib/announce'
  * (set at close), which makes a double-click idempotent.
  */
 export async function POST(request: Request) {
-  const { voting_hours = 24 } = await request.json().catch(() => ({})) as { voting_hours?: number }
+  const { voting_hours = 72 } = await request.json().catch(() => ({})) as { voting_hours?: number }
   const prevItem = await dynamo.send(new GetCommand({
     TableName: 'eigenthrope_config',
     Key: { key: 'previous_choice_point' },

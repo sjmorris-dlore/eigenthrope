@@ -162,7 +162,7 @@ function buildServer() {
             .describe('Stable identifier for story conditionals, e.g. "HonorAutonomy"'),
         })
       ).describe('At least 2 choices keyed by ID (A, B, C, D)'),
-      voting_hours: z.number().default(24).describe('How long voting stays open in hours'),
+      voting_hours: z.number().default(72).describe('How long voting stays open in hours'),
     },
     async ({ universe_id, chapter_label, prompt, choices, voting_hours }) => {
       if (Object.keys(choices).length < 2) {
