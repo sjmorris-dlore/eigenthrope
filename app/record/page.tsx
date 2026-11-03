@@ -4,6 +4,7 @@ import { PAGE_META } from '@/lib/seo'
 
 export const metadata = {
   title: PAGE_META.record.title,
+  alternates: { canonical: '/record' },
   description: PAGE_META.record.description,
 }
 

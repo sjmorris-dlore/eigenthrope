@@ -5,6 +5,7 @@ import { PAGE_META } from '@/lib/seo'
 
 export const metadata = {
   title: PAGE_META.bazaar.title,
+  alternates: { canonical: '/bazaar' },
   description: PAGE_META.bazaar.description,
 }
 

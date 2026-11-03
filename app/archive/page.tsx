@@ -17,6 +17,7 @@ interface UniverseEntry {
 
 export const metadata = {
   title: PAGE_META.archive.title,
+  alternates: { canonical: '/archive' },
   description: PAGE_META.archive.description,
 }
 

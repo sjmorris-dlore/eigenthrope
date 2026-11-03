@@ -2,7 +2,10 @@ import Link from 'next/link'
 import App from '@/app/components/App'
 import ChapterTimer from '@/app/components/ChapterTimer'
 import DiscordTicker from '@/app/components/DiscordTicker'
-import { gameJsonLd } from '@/lib/seo'
+import { AUTHOR_PAGE, gameJsonLd } from '@/lib/seo'
+
+// Every page names ITSELF as canonical. (The root layout must not: pages inherit it, and they all claimed the home page.)
+export const metadata = { alternates: { canonical: '/' } }
 
 export default function Home() {
   return (
@@ -26,6 +29,8 @@ export default function Home() {
           <span>1960s</span>
           <span>·</span>
           <span>XRP Ledger</span>
+          <span>·</span>
+          <a href={AUTHOR_PAGE.href} target="_blank" rel="noopener noreferrer" className="hover:text-zinc-600 dark:hover:text-zinc-300">{AUTHOR_PAGE.text}</a>
           <span>·</span>
           <Link href="/terms" className="hover:text-zinc-600 dark:hover:text-zinc-300">Terms</Link>
           <span>·</span>

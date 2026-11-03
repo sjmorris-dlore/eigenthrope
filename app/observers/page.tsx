@@ -36,6 +36,7 @@ const OBSERVERS: { name: string; displayName: string; tagline: string }[] = [
 
 export const metadata = {
   title: PAGE_META.observers.title,
+  alternates: { canonical: '/observers' },
   description: PAGE_META.observers.description,
   robots: { index: false, follow: false }, // shows the in-game observers' theories about the mystery
 }

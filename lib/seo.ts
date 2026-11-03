@@ -7,6 +7,8 @@
 export const SITE_URL = 'https://eigenthrope.sjmorriswrites.com'
 export const AUTHOR_SITE = 'https://sjmorriswrites.com'
 export const SITE_NAME = 'Eigenthrope'
+/** This game's own page on the author's site: the link back from the game (descriptive text, not just the bare domain). */
+export const AUTHOR_PAGE = { text: 'Eigenthrope, a story game by S.J. Morris', href: `${AUTHOR_SITE}/eigenthrope` }
 
 // Search results show about 60 characters of title and about 155 of description.
 export const HOME_TITLE = 'Eigenthrope: A Community Mystery Game on the XRP Ledger'

@@ -157,7 +157,10 @@ async function getWinnerNFTHolders(universeId: string): Promise<string[]> {
 export async function generateMetadata({ params }: { params: Promise<{ universe: string }> }) {
   const { universe } = await params
   const u = await getUniverse(universe)
-  return { title: u ? `${u.title} — Eigenthrope Archive` : 'Archive — Eigenthrope' }
+  return {
+    title: u ? `${u.title} — Eigenthrope Archive` : 'Archive — Eigenthrope',
+    alternates: { canonical: `/archive/${universe}` },
+  }
 }
 
 export default async function UniverseArchivePage({

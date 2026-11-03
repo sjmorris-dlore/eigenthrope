@@ -4,6 +4,7 @@ import { PAGE_META } from '@/lib/seo'
 
 export const metadata = {
   title: PAGE_META.leaderboard.title,
+  alternates: { canonical: '/leaderboard' },
   description: PAGE_META.leaderboard.description,
 }
 
