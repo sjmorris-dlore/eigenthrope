@@ -2,6 +2,7 @@ import Link from 'next/link'
 import App from '@/app/components/App'
 import ChapterTimer from '@/app/components/ChapterTimer'
 import DiscordTicker from '@/app/components/DiscordTicker'
+import { gameJsonLd } from '@/lib/seo'
 
 export default function Home() {
   return (
@@ -31,6 +32,7 @@ export default function Home() {
           <Link href="/privacy" className="hover:text-zinc-600 dark:hover:text-zinc-300">Privacy</Link>
         </div>
       </main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(gameJsonLd()) }} />
       <DiscordTicker />
     </div>
   )

@@ -1,8 +1,10 @@
 import RecordClient from '@/app/components/RecordClient'
 import DiscordTicker from '@/app/components/DiscordTicker'
+import { PAGE_META } from '@/lib/seo'
 
 export const metadata = {
-  title: 'The Record — Eigenthrope',
+  title: PAGE_META.record.title,
+  description: PAGE_META.record.description,
 }
 
 export default function RecordPage() {

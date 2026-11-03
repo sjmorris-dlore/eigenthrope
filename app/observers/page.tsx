@@ -1,5 +1,6 @@
 import { GetCommand } from '@aws-sdk/lib-dynamodb'
 import { dynamo } from '@/lib/dynamo'
+import { PAGE_META } from '@/lib/seo'
 
 interface PostRecord {
   text: string
@@ -34,7 +35,9 @@ const OBSERVERS: { name: string; displayName: string; tagline: string }[] = [
 ]
 
 export const metadata = {
-  title: 'Observers — Eigenthrope',
+  title: PAGE_META.observers.title,
+  description: PAGE_META.observers.description,
+  robots: { index: false, follow: false }, // shows the in-game observers' theories about the mystery
 }
 
 export const dynamic = 'force-dynamic'

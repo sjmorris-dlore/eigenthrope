@@ -1,9 +1,11 @@
 import Link from 'next/link'
 import { getBazaarListings } from '@/lib/bazaar'
 import BazaarGrid from '@/app/components/BazaarGrid'
+import { PAGE_META } from '@/lib/seo'
 
 export const metadata = {
-  title: 'Bazaar — Eigenthrope',
+  title: PAGE_META.bazaar.title,
+  description: PAGE_META.bazaar.description,
 }
 
 export const dynamic = 'force-dynamic'

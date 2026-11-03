@@ -2,6 +2,7 @@ import { GetCommand, ScanCommand } from '@aws-sdk/lib-dynamodb'
 import { dynamo } from '@/lib/dynamo'
 import Link from 'next/link'
 import DiscordTicker from '@/app/components/DiscordTicker'
+import { PAGE_META } from '@/lib/seo'
 
 interface UniverseRecord {
   universe_id: string
@@ -15,7 +16,8 @@ interface UniverseEntry {
 }
 
 export const metadata = {
-  title: 'Archive — Eigenthrope',
+  title: PAGE_META.archive.title,
+  description: PAGE_META.archive.description,
 }
 
 async function getUniversesWithClosedEpisodes(): Promise<UniverseEntry[]> {

@@ -1,8 +1,10 @@
 import Link from 'next/link'
 import { getLeaderboard } from '@/lib/leaderboard'
+import { PAGE_META } from '@/lib/seo'
 
 export const metadata = {
-  title: 'Leaderboard — Eigenthrope',
+  title: PAGE_META.leaderboard.title,
+  description: PAGE_META.leaderboard.description,
 }
 
 export const dynamic = 'force-dynamic'

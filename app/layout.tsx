@@ -5,6 +5,7 @@ import TopNav from "@/app/components/TopNav";
 import DevBanner from "@/app/components/DevBanner";
 import { EpisodeProvider } from "@/app/components/EpisodeContext";
 import { Analytics } from "@vercel/analytics/next";
+import { HOME_DESCRIPTION, HOME_TITLE, SHARE_TITLE, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,19 +18,16 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Eigenthrope",
-  description: "A collaborative story game on the XRP Ledger. Cast your vote, earn Resonance, and shape a mystery that deepens across universes.",
+  metadataBase: new URL(SITE_URL),
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
   openGraph: {
-    title: "Eigenthrope",
-    description: "A collaborative story game on the XRP Ledger. Cast your vote, earn Resonance, and shape a mystery that deepens across universes.",
-    siteName: "Eigenthrope",
-    type: "website",
+    type: "website", url: "/", siteName: SITE_NAME, locale: "en_US",
+    title: SHARE_TITLE, description: HOME_DESCRIPTION,
   },
-  twitter: {
-    card: "summary",
-    title: "Eigenthrope",
-    description: "A collaborative story game on the XRP Ledger. Cast your vote, earn Resonance, and shape a mystery that deepens across universes.",
-  },
+  twitter: { card: "summary_large_image", title: SHARE_TITLE, description: HOME_DESCRIPTION },
 };
 
 export default function RootLayout({
