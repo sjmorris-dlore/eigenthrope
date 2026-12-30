@@ -35,7 +35,7 @@ SCRIPT_DIR        = os.path.dirname(os.path.abspath(__file__))
 PROJECT_DIR       = os.path.dirname(SCRIPT_DIR)
 LAMBDA_DIR        = os.path.join(PROJECT_DIR, "lambda")
 NODE_MODULES_DIR  = os.path.join(LAMBDA_DIR, "node_modules")
-RUNTIME           = "nodejs22.x"
+RUNTIME           = "nodejs24.x"
 VAULT_SECRET_NAME = "eigenthrope/vault"
 
 # This nested copy is ESM-only and breaks xrpl's CJS require() chain.
@@ -240,6 +240,10 @@ def get_or_create_role(iam_client, account_id: str) -> str:
 # ---------------------------------------------------------------------------
 
 def _config_changed(current_cfg: dict, fn_cfg: dict, env_vars: dict) -> bool:
+    # Runtime is checked too: create_function is the only other place it is set,
+    # so without this an existing function would never leave an old runtime.
+    if current_cfg.get("Runtime") != RUNTIME:
+        return True
     if current_cfg.get("Handler") != fn_cfg["handler"]:
         return True
     if current_cfg.get("Description") != fn_cfg["description"]:
@@ -268,6 +272,7 @@ def deploy_function(lambda_client, fn_key: str, zip_bytes: bytes, role_arn: str)
         if _config_changed(current, cfg, env_vars):
             lambda_client.update_function_configuration(
                 FunctionName=name,
+                Runtime=RUNTIME,
                 Handler=cfg["handler"],
                 Description=cfg["description"],
                 Timeout=cfg["timeout"],
